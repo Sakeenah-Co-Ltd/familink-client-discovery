@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+._*
+
+# Local editor / tool settings
+.claude/settings.local.json
+
+# Python virtualenvs, node modules (should never appear here, but just in case)
+node_modules/
+venv/

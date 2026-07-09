@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#387b5b" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Client Discovery — Sakeenah Co Ltd</title>
+  <meta name="description" content="A guided discovery session with Sakeenah Co Ltd. Your answers shape the website we build for you." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+</head>
+<body>
+
+  <!-- ============================================================
+       Progress rail — fixed to the very top of the viewport
+       ============================================================ -->
+  <div class="progress-rail" role="progressbar" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar">
+    <div class="progress-rail__fill" id="progressFill"></div>
+  </div>
+
+  <!-- ============================================================
+       Header — brand mark + live progress meta
+       ============================================================ -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <!-- The mark is a CSS mask, so it takes the brand colour and adapts to dark mode -->
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Sakeenah<span class="brand__co"> Co Ltd</span></span>
+    </div>
+
+    <div class="meta" id="meta" hidden>
+      <span class="meta__section" id="metaSection"></span>
+      <span class="meta__dot" aria-hidden="true"></span>
+      <span class="meta__count" id="metaCount"></span>
+      <span class="meta__dot meta__dot--hide-sm" aria-hidden="true"></span>
+      <span class="meta__time meta__dot--hide-sm" id="metaTime"></span>
+    </div>
+
+    <div class="saved" id="savedBadge" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Saved</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Stage — one question occupies the entire viewport
+       ============================================================ -->
+  <main class="stage" id="stage" tabindex="-1" aria-live="polite"></main>
+
+  <!-- ============================================================
+       Footer — navigation + keyboard hint
+       ============================================================ -->
+  <footer class="navbar" id="navbar" hidden>
+    <div class="navbar__inner">
+      <button type="button" class="btn btn--ghost" id="btnBack">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Back</span>
+      </button>
+
+      <p class="kbd-hint" id="kbdHint">
+        Press <kbd>Enter</kbd> to continue
+      </p>
+
+      <button type="button" class="btn btn--primary" id="btnNext">
+        <span id="btnNextLabel">Continue</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Resume dialog — shown when saved progress is detected
+       ============================================================ -->
+  <div class="overlay" id="resumeOverlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" aria-describedby="resumeBody">
+      <span class="dialog__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 3-6.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 id="resumeTitle">Welcome back.</h2>
+      <p id="resumeBody">
+        We've restored your progress. You were on <strong id="resumeSpot">question 1</strong>,
+        last saved <span id="resumeWhen">recently</span>.
+      </p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--primary" id="btnResume">Continue where I left off</button>
+        <button type="button" class="btn btn--quiet" id="btnRestart">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Submission overlay — loading state
+       ============================================================ -->
+  <div class="overlay overlay--solid" id="sendingOverlay" hidden>
+    <div class="sending">
+      <div class="sending__orb" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="sending__label" id="sendingLabel">Sending your answers…</p>
+    </div>
+  </div>
+
+  <!-- Honeypot: real people never fill this in -->
+  <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot" />
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
