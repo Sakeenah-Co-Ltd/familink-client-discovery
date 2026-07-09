@@ -1,6 +1,6 @@
 # Client Discovery — Sakeenah Co Ltd
 
-A full-screen, conversational discovery interview sent to prospective clients before any design work begins. One question per screen, 54 questions across 14 sections, with intermissions, autosave and a Formspree submission.
+A full-screen, conversational discovery interview sent to prospective clients before any design work begins. One question per screen, 53 questions across 14 sections, with intermissions, autosave and a Formspree submission.
 
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step, no external requests.
 
@@ -20,7 +20,7 @@ If the endpoint is ever reset to the `YOUR_FORM_ID` placeholder, the form still 
 | `autoAdvanceDelay` | Pause after a single-choice answer before moving on |
 | `storageKey` | localStorage key used for autosave |
 
-**File uploads require a paid Formspree plan.** On the free tier the answers still arrive; the attachments are dropped. Set `allowUploads: false` to remove the upload screen entirely.
+**File uploads are switched off** (`allowUploads: false`), because attachments require a paid Formspree plan. The upload screen is skipped and excluded from the question count; the Content section tells clients you will email them to collect files. Set the flag back to `true` to restore the screen.
 
 ---
 
@@ -89,8 +89,6 @@ Each question carries a `weight` in minutes, assuming a client who writes to the
 ## Behaviour worth knowing
 
 **Autosave.** Every answer is written to localStorage. Returning to the page offers to restore progress, naming the exact question they left off on. Progress is cleared once the form is sent successfully.
-
-**Uploaded files are not persisted** — the browser cannot store them. If a client closes the tab before sending, they will need to re-attach. The upload screen says so.
 
 **Validation encourages, it never traps.** Required fields hold the line once. A malformed email is caught. A short answer on a question with `minWords` prompts *"This answer seems quite short…"* the first time and is then respected — pressing Continue again moves on.
 

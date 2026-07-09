@@ -311,8 +311,11 @@ const SCREENS = [
     id: 'assets_have', section: 'Content', type: 'multi', weight: 0.5,
     title: 'What do you already have?',
     desc: "Tick everything that exists today, even if it's imperfect or out of date. Knowing what we're starting with tells us what we need to create.",
+    help: 'Once we have read your answers we will email you to collect the files themselves — there is nothing to attach here.',
     options: ['Logo', 'Brand guidelines', 'Company profile', 'Brochure', 'Photos', 'Videos', 'Testimonials', 'Case studies', 'Certificates', 'Awards', 'FAQs', 'Policies', 'Other documents']
   },
+  /* The upload screen is disabled via CONFIG.allowUploads (attachments require a
+     paid Formspree plan). Set it back to true to restore this screen. */
   {
     id: 'uploads', section: 'Content', type: 'files', weight: 0.8,
     title: 'Send us whatever you have.',

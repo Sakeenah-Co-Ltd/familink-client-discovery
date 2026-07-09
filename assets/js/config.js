@@ -19,13 +19,13 @@ const CONFIG = {
   /* --------------------------------------------------------------------
      3. Where the client can reach you if something goes wrong
      -------------------------------------------------------------------- */
-  fallbackEmail: 'hello@sakeenah.co',
+  fallbackEmail: 'kcelerie@sakeenahgroup.com',
 
   /* --------------------------------------------------------------------
      4. Behaviour
      -------------------------------------------------------------------- */
   storageKey: 'sakeenah.discovery.v1',   // localStorage key for autosave
   autoAdvanceDelay: 420,                 // ms pause after a single-choice pick
-  allowUploads: true,                    // file uploads require a paid Formspree plan
-  maxUploadMB: 20                        // per-file soft limit
+  allowUploads: false,                   // uploads need a paid Formspree plan; ask by email instead
+  maxUploadMB: 20                        // per-file soft limit (only used when allowUploads is true)
 };
