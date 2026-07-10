@@ -65,7 +65,7 @@ const SCREENS = [
     id: 'comms', section: 'About You', type: 'multi', weight: 0.3,
     title: 'How would you prefer we stay in touch?',
     desc: 'Choose everything that works for you. We will default to the first one you pick.',
-    options: ['WhatsApp', 'Phone', 'Email', 'Microsoft Teams', 'Google Meet']
+    options: ['WhatsApp', 'Phone', 'Email', 'Google Meet']
   },
 
   /* ------------------------------------------------------------------ */
