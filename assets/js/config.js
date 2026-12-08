@@ -19,7 +19,7 @@ const CONFIG = {
   /* --------------------------------------------------------------------
      3. Where the client can reach you if something goes wrong
      -------------------------------------------------------------------- */
-  fallbackEmail: 'ysitaram@sakeenahgroup.com',
+  fallbackEmail: 'it@sakeenahgroup.com',
 
   /* --------------------------------------------------------------------
      4. Behaviour

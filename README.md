@@ -18,7 +18,7 @@ Everything adjustable lives in `assets/js/config.js`.
 | --- | --- | --- |
 | `formspreeEndpoint` | `https://formspree.io/f/xnpvngpv` | Familink's own Formspree form. Never point it at another client's form. |
 | `emailSubject` | `Familink Website Discovery` | The business name is appended |
-| `fallbackEmail` | `ysitaram@sakeenahgroup.com` | Shown to the client if a submission fails |
+| `fallbackEmail` | `it@sakeenahgroup.com` | Shown to the client if a submission fails |
 | `storageKey` | `familink.discovery.v2` | localStorage key for autosave. It must differ from every other portal on `sakeenah-co-ltd.github.io`, because they share one browser storage. |
 | `allowUploads` | `false` | File uploads need a paid Formspree plan. The upload screen is skipped; the client ticks what they can send and Sakeenah emails them to collect the files. |
 
