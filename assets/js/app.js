@@ -1,5 +1,5 @@
 /* ============================================================================
-   Sakeenah Co Ltd — Client Discovery
+   Familink — Client Discovery (Sakeenah Co Ltd discovery engine)
    The interview engine: navigation, rendering, validation, autosave, submit.
    ==========================================================================*/
 (function () {
@@ -168,6 +168,34 @@
 
   const clearSaved = () => { try { localStorage.removeItem(CONFIG.storageKey); } catch (_) {} };
 
+  /* =========================================================================
+     Meeting notes — `prefill` on a screen seeds its answer, so the client
+     confirms or corrects what we already know instead of typing it again.
+     ====================================================================== */
+  const clone = v => JSON.parse(JSON.stringify(v));
+
+  /** Same value, ignoring the order of ticked options. */
+  const sameAsPrefill = (v, p) => {
+    if (Array.isArray(v) && Array.isArray(p)) return JSON.stringify(v.slice().sort()) === JSON.stringify(p.slice().sort());
+    return JSON.stringify(v) === JSON.stringify(p);
+  };
+
+  const PREFILL_MARK = '  [meeting note, not changed by client]';
+
+  function seedPrefill(answers) {
+    SCREENS.forEach(s => {
+      if (!s.id || s.prefill === undefined) return;
+      if (s.type === 'group') {
+        const g = answers[s.id] && typeof answers[s.id] === 'object' ? answers[s.id] : {};
+        Object.keys(s.prefill).forEach(k => { if (g[k] === undefined) g[k] = s.prefill[k]; });
+        answers[s.id] = g;
+      } else if (answers[s.id] === undefined) {
+        answers[s.id] = clone(s.prefill);
+      }
+    });
+    return answers;
+  }
+
   function timeAgo(ts) {
     const mins = Math.round((Date.now() - ts) / 60000);
     if (mins < 1) return 'moments ago';
@@ -298,7 +326,7 @@
   function buildWelcome(node, s) {
     const qs = visibleQuestions();
 
-    add(node, el('span', 'eyebrow', 'Client Discovery'));
+    add(node, el('span', 'eyebrow', escapeHtml(s.eyebrow || 'Client Discovery')));
     add(node, el('h1', 'welcome__title', s.title));
     s.body.forEach(p => add(node, el('p', 'welcome__lead', escapeHtml(p))));
 
@@ -870,13 +898,19 @@
 
       if (s.type === 'group') {
         const g = state.answers[s.id] || {};
+        let any = false;
         s.fields.forEach(f => {
           const v = String(g[f.id] || '').trim();
-          if (v) fd.append(label + ' → ' + f.label, v);
+          if (!v) return;
+          any = true;
+          const kept = s.prefill && s.prefill[f.id] !== undefined && sameAsPrefill(g[f.id], s.prefill[f.id]);
+          fd.append(label + ' → ' + f.label, v + (kept ? PREFILL_MARK : ''));
         });
+        if (!any) fd.append(label, '— not answered —');
         return;
       }
 
+      const kept = s.prefill !== undefined && sameAsPrefill(state.answers[s.id], s.prefill);
       let v = state.answers[s.id];
       if (Array.isArray(v)) {
         v = v.slice();
@@ -885,7 +919,8 @@
         if (other && at !== -1) v[at] = 'Other: ' + other;
         v = v.join(', ');
       }
-      fd.append(label, String(v == null ? '' : v).trim() || '— not answered —');
+      v = String(v == null ? '' : v).trim();
+      fd.append(label, v ? v + (kept ? PREFILL_MARK : '') : '— not answered —');
     });
 
     fd.append('_meta', 'Completed ' + new Date().toLocaleString() + ' · ' + n + ' questions · ' + state.files.length + ' files');
@@ -894,7 +929,8 @@
 
   async function submit() {
     if (dom.gotcha.value) return;         // a bot filled the honeypot
-    if (state.sent) return;
+    if (state.sent || state.sending) return;  // one request at a time, never twice
+    state.sending = true;
 
     dom.sending.hidden = false;
     dom.sendingLabel.textContent = state.files.length ? 'Uploading your files…' : 'Sending your answers…';
@@ -926,6 +962,7 @@
 
       finish(false);
     } catch (err) {
+      state.sending = false;
       dom.sending.hidden = true;
       const field = dom.stage.querySelector('.screen');
       const existing = field.querySelector('.submit-warn.is-error');
@@ -994,7 +1031,7 @@
      ====================================================================== */
   function offerResume(data) {
     const restore = () => {
-      state.answers = data.answers || {};
+      state.answers = seedPrefill(data.answers || {});
       state.nudged = data.nudged || {};
       state.i = Math.min(data.i || 0, SCREENS.length - 1);
       while (state.i > 0 && !isVisible(SCREENS[state.i])) state.i--;
@@ -1040,6 +1077,7 @@
       console.warn('[Discovery] Add your Formspree endpoint to assets/js/config.js before going live.');
     }
 
+    seedPrefill(state.answers);
     const saved = loadSaved();
     render(false);
     if (saved) offerResume(saved);
