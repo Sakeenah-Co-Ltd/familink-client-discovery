@@ -24,7 +24,7 @@ const CONFIG = {
   /* --------------------------------------------------------------------
      4. Behaviour
      -------------------------------------------------------------------- */
-  storageKey: 'familink.discovery.v1',   // localStorage key for autosave; must differ from other portals on the same github.io domain
+  storageKey: 'familink.discovery.v2',   // localStorage key for autosave; must differ from other portals on the same github.io domain
   autoAdvanceDelay: 420,                 // ms pause after a single-choice pick
   allowUploads: false,                   // uploads need a paid Formspree plan; ask by email instead
   maxUploadMB: 20                        // per-file soft limit (only used when allowUploads is true)

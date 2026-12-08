@@ -19,7 +19,7 @@ Everything adjustable lives in `assets/js/config.js`.
 | `formspreeEndpoint` | `https://formspree.io/f/xnpvngpv` | Familink's own Formspree form. Never point it at another client's form. |
 | `emailSubject` | `Familink Website Discovery` | The business name is appended |
 | `fallbackEmail` | `ysitaram@sakeenahgroup.com` | Shown to the client if a submission fails |
-| `storageKey` | `familink.discovery.v1` | localStorage key for autosave. It must differ from every other portal on `sakeenah-co-ltd.github.io`, because they share one browser storage. |
+| `storageKey` | `familink.discovery.v2` | localStorage key for autosave. It must differ from every other portal on `sakeenah-co-ltd.github.io`, because they share one browser storage. |
 | `allowUploads` | `false` | File uploads need a paid Formspree plan. The upload screen is skipped; the client ticks what they can send and Sakeenah emails them to collect the files. |
 
 If the endpoint is reset to the `YOUR_FORM_ID` placeholder, the form still runs end to end but sends nothing: the payload is logged to the console and the success screen shows a developer note.
@@ -35,12 +35,14 @@ A screen with a `prefill` value starts with the finding from the discovery meeti
 ```js
 {
   id: 'services', type: 'multi',
-  prefill: ['Aide-soignante', 'Réhabilitation à domicile', "Formation d'aide-soignante", 'Évaluation à domicile'],
+  prefill: ['Care assistant services', 'Home rehabilitation', 'Care assistant training', 'Home assessment'],
   ...
 }
 ```
 
 Pre-filled answers the client leaves untouched arrive marked `[meeting note, not changed by client]`, so a confirmed note is never mistaken for a new answer. For a `group`, give an object keyed by field id (see `timeline`).
+
+The form is in English only. The client's French service names are translated: Aide-soignante = Care assistant services, Réhabilitation à domicile = Home rehabilitation, Formation d'aide-soignante = Care assistant training, Évaluation à domicile = Home assessment.
 
 Pre-filled from the meeting: business name, services, audiences, website goals, the minimalist and informative direction, the requested features (testimonials, free assessment request, enquiry form) and the two deadlines. Do not add a prefill that did not come from the client.
 
@@ -56,7 +58,7 @@ Pre-filled from the meeting: business name, services, audiences, website goals, 
 | Services | The four services, one detail screen each (shown only if the service is ticked), pricing |
 | The People You Serve | Audiences, meaning of "business owners", decision-maker, coverage, languages, typical situations, FAQ, public education topics |
 | Website Goals | Goals, main call to action, measurable success |
-| Free Assessment | Whether it equals "Évaluation à domicile", how it works, how people request it |
+| Free Assessment | Whether it equals the "Home assessment" service, how it works, how people request it |
 | Recruitment | Roles, requirements, application process |
 | Testimonials | Availability, source, publication permission, attribution |
 | Brand / Design / Images | Logo status, personality, voice, colours, references, competitors, AI image rules |
@@ -83,8 +85,8 @@ Each submission arrives by email from Formspree and in the Formspree dashboard (
 
 ```
 06. [About Familink] How should the name appear on the website?  → Familink  [meeting note, not changed by client]
-14. [Services] Which services should the first website present?    → Aide-soignante, Évaluation à domicile
-17. [Services] Formation d'aide-soignante: care assistant training. → Who is the training for?  → …
+14. [Services] Which services should the first website present?    → Care assistant services, Home assessment
+17. [Services] Care assistant training.                             → Who is the training for?  → …
 31. [Free Assessment] How does the free assessment work?            → — not answered —
 ```
 

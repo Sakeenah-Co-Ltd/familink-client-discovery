@@ -21,11 +21,11 @@
    Do not add a prefill that did not come from the client.
    ==========================================================================*/
 
-/* Service names exactly as the client gave them. Used by the conditions below. */
-const SVC_AIDE  = 'Aide-soignante';
-const SVC_REHAB = 'Réhabilitation à domicile';
-const SVC_TRAIN = "Formation d'aide-soignante";
-const SVC_EVAL  = 'Évaluation à domicile';
+/* Service names: English translations of the client's French names (Boss, 8 Dec 2026). Used by the conditions below. */
+const SVC_AIDE  = 'Care assistant services';
+const SVC_REHAB = 'Home rehabilitation';
+const SVC_TRAIN = 'Care assistant training';
+const SVC_EVAL  = 'Home assessment';
 
 const picked = (a, id, value) => Array.isArray(a[id]) && a[id].indexOf(value) !== -1;
 
@@ -150,7 +150,7 @@ const SCREENS = [
     desc: 'Families invite your team into their home, so the people matter as much as the service. We will never use AI-generated faces to stand for your real staff.',
     fields: [
       { id: 'leaders', type: 'longtext', label: 'Who leads Familink, and what is their background?', placeholder: 'Name, role, training, years in care…' },
-      { id: 'team_size', type: 'text', label: 'Team size and roles', placeholder: '12 aides-soignantes, 1 nurse, 2 trainers…' },
+      { id: 'team_size', type: 'text', label: 'Team size and roles', placeholder: '12 care assistants, 1 nurse, 2 trainers…' },
       { id: 'team_quals', type: 'longtext', label: 'Which qualifications does the care team hold?', placeholder: 'Certificates, diplomas, first aid, years of experience…' },
       { id: 'show_team', type: 'choice', label: 'Should the website show the team?', options: ['Yes, names and real photos', 'Management only', 'No names, describe the team in general', 'I need your recommendation'] }
     ]
@@ -184,7 +184,7 @@ const SCREENS = [
   {
     id: 'svc_aide', section: 'Services', type: 'group', weight: 1.2,
     showIf: a => picked(a, 'services', SVC_AIDE),
-    title: 'Aide-soignante: care assistance.',
+    title: 'Care assistant services.',
     desc: 'Describe the service as a family would experience it.',
     fields: [
       { id: 'includes', type: 'longtext', label: 'What does the care assistant do? Is there anything they do not do?', placeholder: 'Washing, dressing, meals, moving around safely, company, medication reminders…' },
@@ -195,7 +195,7 @@ const SCREENS = [
   {
     id: 'svc_rehab', section: 'Services', type: 'group', weight: 1.2,
     showIf: a => picked(a, 'services', SVC_REHAB),
-    title: 'Réhabilitation à domicile: rehabilitation at home.',
+    title: 'Home rehabilitation.',
     desc: 'Rehabilitation is a healthcare service, so we need to know exactly who delivers it before we describe it.',
     fields: [
       { id: 'includes', type: 'longtext', label: 'What does it include?', placeholder: 'Exercises, walking practice, recovery after a fall or an operation…' },
@@ -206,7 +206,7 @@ const SCREENS = [
   {
     id: 'svc_training', section: 'Services', type: 'group', weight: 1.2,
     showIf: a => picked(a, 'services', SVC_TRAIN),
-    title: "Formation d'aide-soignante: care assistant training.",
+    title: 'Care assistant training.',
     desc: 'People who want to train are a separate audience, with their own questions. These answers tell us how much space the training needs on the website.',
     fields: [
       { id: 'for_whom', type: 'longtext', label: 'Who is the training for?', placeholder: 'People who want to become care assistants, our own recruits, families caring for a relative, companies…' },
@@ -218,7 +218,7 @@ const SCREENS = [
   {
     id: 'svc_eval', section: 'Services', type: 'group', weight: 0.8,
     showIf: a => picked(a, 'services', SVC_EVAL),
-    title: 'Évaluation à domicile: the home assessment.',
+    title: 'Home assessment.',
     desc: 'Tell us what the assessment covers. How people book it comes a little later.',
     fields: [
       { id: 'covers', type: 'longtext', label: 'What does it look at, and what does the family receive afterwards?', placeholder: 'Safety of the home, daily needs, a care plan, a written report, a quote…' },
@@ -293,7 +293,7 @@ const SCREENS = [
       { id: 'areas', type: 'text', label: 'Which areas do you cover?', placeholder: 'Island-wide, or the towns and districts you serve' },
       { id: 'areas_not', type: 'text', label: 'Any areas you do not cover?', placeholder: 'Leave blank if none' },
       { id: 'site_languages', type: 'choice', label: 'Which languages should the website be in?', options: ['English only', 'French only', 'English and French', 'I need your recommendation'] },
-      { id: 'team_languages', type: 'text', label: 'Languages your team speaks', placeholder: 'Kreol, French, English…' }
+      { id: 'team_languages', type: 'text', label: 'Languages your team speaks', placeholder: 'Creole, French, English…' }
     ]
   },
   {
@@ -361,7 +361,7 @@ const SCREENS = [
   /* ================= SECTION 7 — FREE ASSESSMENT & ENQUIRIES ======== */
   {
     id: 'assessment_type', section: 'Free Assessment', type: 'choice', weight: 0.3,
-    title: 'Is the free assessment the same as your “Évaluation à domicile” service?',
+    title: 'Is the free assessment the same as your “Home assessment” service?',
     desc: 'Free assessment booking was one of the features from our meeting. We need to know whether these are one offer or two.',
     options: [
       { value: 'Same', label: 'Yes, it is the same thing', hint: 'The home assessment is free' },
@@ -393,7 +393,7 @@ const SCREENS = [
     id: 'roles', section: 'Recruitment', type: 'multi', weight: 0.4,
     title: 'Which roles do you recruit for?',
     desc: 'Recruitment was one of your goals, so the website will have a clear section for job seekers.',
-    options: ['Aides-soignantes / care assistants', 'Nurses', 'Physiotherapists', 'Trainers', 'Office and coordination staff', 'Not recruiting at the moment'],
+    options: ['Care assistants', 'Nurses', 'Physiotherapists', 'Trainers', 'Office and coordination staff', 'Not recruiting at the moment'],
     allowOther: true
   },
   {
@@ -565,7 +565,7 @@ const SCREENS = [
     title: 'What would a family type into Google to find a service like yours?',
     desc: 'Online visibility is your main goal, so this matters. Write the words a worried son or daughter would use, in every language they would use them.',
     help: 'One per line. Five to fifteen is plenty.',
-    placeholder: 'aide-soignante à domicile\nhome care for elderly parents\nphysiotherapy at home',
+    placeholder: 'home care assistant\nhome care for elderly parents\nphysiotherapy at home',
     recommend: [10, 80]
   },
   {
