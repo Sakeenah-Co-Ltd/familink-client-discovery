@@ -16,7 +16,7 @@ Everything adjustable lives in `assets/js/config.js`.
 
 | Key | Value | What it does |
 | --- | --- | --- |
-| `formspreeEndpoint` | `https://formspree.io/f/xnpvngpv` | Familink's own Formspree form. Never point it at another client's form. |
+| `formspreeEndpoint` | `https://formspree.io/f/moewrnoe` | Familink's own Formspree form. Never point it at another client's form. |
 | `emailSubject` | `Familink Website Discovery` | The business name is appended |
 | `fallbackEmail` | `it@sakeenahgroup.com` | Shown to the client if a submission fails |
 | `storageKey` | `familink.discovery.v2` | localStorage key for autosave. It must differ from every other portal on `sakeenah-co-ltd.github.io`, because they share one browser storage. |
@@ -81,7 +81,7 @@ GitHub Pages serves the `main` branch root (Settings → Pages → Deploy from a
 
 ## Reading the responses
 
-Each submission arrives by email from Formspree and in the Formspree dashboard (form `xnpvngpv`), where all submissions can be exported as CSV or JSON. Answers arrive as ordered, readable fields:
+Each submission arrives by email from Formspree and in the Formspree dashboard (form `moewrnoe`), where all submissions can be exported as CSV or JSON. Answers arrive as ordered, readable fields:
 
 ```
 06. [About Familink] How should the name appear on the website?  → Familink  [meeting note, not changed by client]
