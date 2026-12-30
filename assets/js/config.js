@@ -8,7 +8,7 @@ const CONFIG = {
      1. FORMSPREE ENDPOINT  ← paste yours here
      Create a form at https://formspree.io, copy the endpoint, replace below.
      -------------------------------------------------------------------- */
-  formspreeEndpoint: 'https://formspree.io/f/xnpvngpv',   // Familink's own form. Never reuse another client's endpoint.
+  formspreeEndpoint: 'https://formspree.io/f/moewrnoe',   // Familink's own form. Never reuse another client's endpoint.
 
   /* --------------------------------------------------------------------
      2. Email subject line. The client's business name is appended, giving
